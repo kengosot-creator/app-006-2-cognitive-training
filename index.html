@@ -297,9 +297,6 @@ button:disabled {
   <h1>認知課題トレーニング</h1>
   <p>ルールに従って図形を分類しましょう。</p>
 
-  <label>参加者ID</label>
-  <input id="participant" placeholder="例：P001">
-
   <label>分類するルール</label>
   <select id="level">
     <option value="color">色で分類</option>
@@ -386,7 +383,6 @@ const SHAPES = [
   { name: "ひし形", value: "diamond" }
 ];
 
-let participantId = "";
 let level = "color";
 let typeCount = 2;
 let questionCount = 10;
@@ -605,15 +601,6 @@ function createAnswerButtons() {
 
 /* 開始 */
 function startGame() {
-  participantId =
-    document.getElementById("participant").value.trim();
-
-  if (!participantId) {
-    alert("参加者IDを入力してください");
-    document.getElementById("participant").focus();
-    return;
-  }
-
   level = document.getElementById("level").value;
   typeCount = Number(document.getElementById("typeCount").value);
   questionCount = Number(
@@ -696,7 +683,6 @@ function answer(selectedNumber) {
   if (isCorrect) correct++;
 
   const record = {
-    participantId,
     level,
     typeCount,
     questionCount,

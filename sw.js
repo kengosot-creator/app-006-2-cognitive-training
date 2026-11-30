@@ -1,4 +1,4 @@
-const CACHE_NAME = "cognitive-training-v2";
+const CACHE_NAME = "cognitive-training-v3";
 
 const FILES_TO_CACHE = [
   "./",
